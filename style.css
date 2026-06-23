@@ -1,0 +1,239 @@
+/* GLOBAL */
+body {
+  margin: 0;
+  font-family: 'Outfit', sans-serif;
+  font-style: italic;
+  background: linear-gradient(135deg, #ffd6c9, #e6d6ff);
+  overflow-x: hidden;
+}
+
+/* 💎 ULTRA BLOBS */
+.blob {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.6;
+  z-index: -1;
+}
+
+.blob1 {
+  width: 400px;
+  height: 400px;
+  background: #f9a8d4;
+  top: -100px;
+  left: -100px;
+  animation: float1 12s infinite alternate ease-in-out;
+}
+
+.blob2 {
+  width: 400px;
+  height: 400px;
+  background: #c084fc;
+  bottom: -100px;
+  right: -100px;
+  animation: float2 14s infinite alternate ease-in-out;
+}
+
+.blob3 {
+  width: 250px;
+  height: 250px;
+  background: #fbcfe8;
+  top: 40%;
+  left: -60px;
+  animation: float2 16s infinite alternate ease-in-out;
+}
+
+.blob4 {
+  width: 250px;
+  height: 250px;
+  background: #ddd6fe;
+  top: 30%;
+  right: -60px;
+  animation: float1 18s infinite alternate ease-in-out;
+}
+
+/* ANIMATION */
+@keyframes float1 {
+  0% { transform: translate(0,0) scale(1); }
+  100% { transform: translate(120px,120px) scale(1.1); }
+}
+
+@keyframes float2 {
+  0% { transform: translate(0,0) scale(1); }
+  100% { transform: translate(-120px,120px) scale(1.1); }
+}
+
+/* AUTH */
+.auth-container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.auth-box {
+  background: rgba(255,255,255,0.9);
+  padding: 30px;
+  border-radius: 25px;
+  width: 320px;
+  text-align: center;
+}
+
+/* INPUT */
+input, textarea {
+  width: 100%;
+  margin: 8px 0;
+  padding: 10px;
+  border-radius: 20px;
+  border: none;
+}
+
+/* BUTTON */
+button {
+  padding: 8px 14px;
+  border-radius: 25px;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* KEEP YOUR STYLE */
+.primary {
+  background: linear-gradient(135deg, #ff9a9e, #c084fc);
+  color: white;
+}
+
+.primary:hover {
+  background: linear-gradient(135deg, #f472b6, #9333ea);
+  transform: scale(1.08);
+}
+
+button:not(.primary) {
+  background: #f3e8ff;
+  color: #6b21a8;
+}
+
+button:not(.primary):hover {
+  background: linear-gradient(135deg, #f9a8d4, #c084fc);
+  color: white;
+}
+
+/* HERO */
+.hero {
+  text-align: center;
+  padding: 30px;
+}
+
+/* CONTENT */
+.content {
+  max-width: 500px;
+  margin: auto;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(20px);
+  padding: 20px;
+  border-radius: 25px;
+}
+
+/* DROPDOWN */
+.custom-select {
+  border-radius: 25px;
+  padding: 8px;
+  background: linear-gradient(135deg, #fbcfe8, #e9d5ff);
+  border: none;
+}
+
+/* SEARCH */
+#search-box {
+  width: 60%;
+  margin: 10px auto;
+  display: block;
+  padding: 8px;
+  border-radius: 25px;
+}
+
+/* PROMPT */
+.prompt {
+  background: white;
+  padding: 10px;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+/* ================= THEME VARIABLES ================= */
+:root {
+  --bg: linear-gradient(135deg, #ffd6c9, #e6d6ff);
+  --card: rgba(255,255,255,0.85);
+  --text: #000;
+}
+
+/* DARK MODE */
+.dark {
+  --bg: linear-gradient(135deg, #1e1b4b, #312e81);
+  --card: rgba(30,30,60,0.85);
+  --text: #fff;
+}
+
+/* APPLY THEME */
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.content,
+.auth-box {
+  background: var(--card);
+  color: var(--text);
+}
+
+/* BUTTON DARK ADJUST */
+.dark button:not(.primary) {
+  background: #312e81;
+  color: #fff;
+}
+
+.dark input,
+.dark textarea {
+  background: rgba(255,255,255,0.1);
+  color: white;
+}/* ================= DARK MODE FIX ================= */
+
+/* PROMPT CARDS */
+body.dark .prompt {
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* HISTORY TEXT FIX */
+body.dark #history-list {
+  color: white;
+}
+
+/* BUTTON HOVER FIX */
+body.dark button:not(.primary) {
+  background: rgba(255,255,255,0.1);
+  color: white;
+}
+
+body.dark button:not(.primary):hover {
+  background: linear-gradient(135deg, #f472b6, #9333ea);
+  color: white;
+  transform: scale(1.06);
+}
+
+/* PRIMARY BUTTON HOVER STRONGER */
+body.dark .primary:hover {
+  background: linear-gradient(135deg, #ec4899, #7e22ce);
+  box-shadow: 0 10px 25px rgba(192,132,252,0.6);
+}
+
+/* DROPDOWN FIX */
+body.dark .custom-select {
+  background: rgba(255,255,255,0.1);
+  color: white;
+}
+
+/* SEARCH FIX */
+body.dark #search-box {
+  background: rgba(255,255,255,0.1);
+  color: white;
+}

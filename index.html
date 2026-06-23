@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Prompt Saver </title>
+
+  <!-- FONT -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:ital,wght@0,300;0,400;1,400;1,500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 💎 ULTRA BLOBS -->
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+<div class="blob blob3"></div>
+<div class="blob blob4"></div>
+
+<!-- AUTH -->
+<div id="auth-screen" class="auth-container">
+  <div class="auth-box">
+    <h2>Prompt Saver</h2>
+
+    <div class="tabs">
+      <button onclick="switchTab('login')">Login</button>
+      <button onclick="switchTab('signup')">Signup</button>
+    </div>
+
+    <div id="login-form">
+      <input id="login-email" placeholder="Email">
+      <input id="login-pass" type="password" placeholder="Password">
+      <button class="primary" onclick="doLogin()">Login</button>
+    </div>
+
+    <div id="signup-form" style="display:none">
+      <input id="signup-name" placeholder="Username">
+      <input id="signup-email" placeholder="Email">
+      <input id="signup-pass" type="password" placeholder="Password">
+      <button class="primary" onclick="doSignup()">Create Account</button>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div id="main-screen" style="display:none">
+
+  <div class="hero">
+    <h1 id="greeting"></h1>
+    <p>Your personal prompt library </p>
+
+    <button class="history-btn" onclick="showView('history')">History</button>
+    <button class="logout-btn" onclick="doLogout()">Logout</button>
+    <button id="theme-btn" onclick="toggleTheme()">🌙</button>
+  </div>
+
+  <div class="content">
+
+    <!-- HOME -->
+    <div id="home-view">
+
+      <textarea id="prompt-input" placeholder="Write prompt..."></textarea>
+
+      <div class="row">
+        <select id="cat-select" class="custom-select">
+          <option value="general">General</option>
+          <option value="coding">Coding</option>
+          <option value="study">Study</option>
+          <option value="interview">Interview</option>
+        </select>
+
+        <button class="primary" onclick="addPrompt()">Save</button>
+      </div>
+
+      <input id="search-box" placeholder="Search prompts..." oninput="renderPrompts()">
+      <div id="prompt-list"></div>
+
+    </div>
+
+    <!-- HISTORY -->
+    <div id="history-view" style="display:none">
+      <h3>History</h3>
+
+      <div class="filters">
+        <button onclick="setHistoryFilter('all')">All</button>
+        <button onclick="setHistoryFilter('general')">General</button>
+        <button onclick="setHistoryFilter('study')">Study</button>
+        <button onclick="setHistoryFilter('interview')">Interview</button>
+        <button onclick="setHistoryFilter('coding')">Coding</button>
+      </div>
+
+      <button onclick="showView('home')">Back</button>
+      <div id="history-list"></div>
+    </div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
